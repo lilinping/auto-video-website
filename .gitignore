@@ -1,0 +1,22 @@
+# Media and generated previews are kept outside this source repository.
+*.mp4
+*.mov
+*.m4v
+*.webm
+*.avi
+*.mkv
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.heic
+*.DS_Store
+._*
+data/*.json
+data/*.tmp
+*.zip
+node_modules/
+.env
+.env.*
+!.env.example
