@@ -211,6 +211,28 @@
     grid.innerHTML = WORKS.map(cardHtml).join('');
   }
 
+  const renderRemoteWorks = async () => {
+    if (!grid) return;
+    try {
+      const response = await fetch('/api/public/works');
+      if (!response.ok) return;
+      const data = await response.json();
+      (data.items || []).filter((item) => item.published).forEach((item) => {
+        const work = {
+          id: item.id, cat: 'ai', catLabel: item.category || 'AI 视频案例', flag: '作品案例', badge: item.duration || '案例',
+          title: item.title, short: item.description || 'AI 视频制作案例。', desc: item.description || 'AI 视频制作案例。', note: '',
+          specs: [['分类', item.category || 'AI 视频案例'], ...(item.duration ? [['时长', item.duration]] : [])], foot: [item.category || '案例', ...(item.duration ? [item.duration] : [])],
+          src: item.url, poster: item.posterUrl || '', alt: `${item.title}作品封面`, ctaType: '成品视频', ctaLabel: '咨询同类型视频制作',
+        };
+        workById.set(work.id, work);
+        const existing = grid.querySelector(`[data-work="${CSS.escape(work.id)}"]`);
+        if (existing) existing.remove();
+        grid.insertAdjacentHTML('afterbegin', cardHtml(work));
+      });
+    } catch { /* 七牛或 API 暂不可用时，展示随站点发布的精选案例 */ }
+  };
+  renderRemoteWorks();
+
   /* ---------- 分类筛选 ---------- */
   const chips = $$('.works__filter .chip');
   const applyFilter = (cat) => {

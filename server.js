@@ -22,6 +22,7 @@ const publicDir = path.join(root, 'public');
 const dataDir = path.join(root, 'data');
 const dbPath = process.env.LEADS_DB || path.join(dataDir, 'leads.json');
 const failPath = path.join(dataDir, 'webhook-failures.json');
+const mediaPath = path.join(dataDir, 'media.json');
 const port = Number(process.env.PORT || 4173);
 const host = process.env.HOST || '127.0.0.1';
 
@@ -94,6 +95,34 @@ const isLoopback = (req) => {
 };
 
 const adminConfigured = Boolean(process.env.ADMIN_USER && process.env.ADMIN_PASSWORD);
+
+/* ---------------- 七牛私有对象存储 ---------------- */
+const qiniuConfig = {
+  accessKey: process.env.QINIU_AK || '',
+  secretKey: process.env.QINIU_SK || '',
+  bucket: process.env.QINIU_BUCKET || 'sgy-ai-space',
+  domain: (process.env.QINIU_DOMAIN || '').replace(/\/$/, ''),
+  region: process.env.QINIU_REGION || 'z2',
+  prefix: (process.env.QINIU_PREFIX || 'video-studio/').replace(/^\/+/, '').replace(/\/?$/, '/'),
+};
+const qiniuReady = Boolean(qiniuConfig.accessKey && qiniuConfig.secretKey && qiniuConfig.domain);
+const qiniuUploadHost = ({ z0: 'up.qiniup.com', z1: 'up-z1.qiniup.com', z2: 'up-z2.qiniup.com', na0: 'up-na0.qiniup.com', as0: 'up-as0.qiniup.com' })[qiniuConfig.region] || 'up.qiniup.com';
+const qiniuSign = (value) => crypto.createHmac('sha1', qiniuConfig.secretKey).update(value).digest('base64').replace(/\+/g, '-').replace(/\//g, '_');
+const qiniuUploadToken = (key) => {
+  const policy = Buffer.from(JSON.stringify({ scope: `${qiniuConfig.bucket}:${key}`, deadline: Math.floor(Date.now() / 1000) + 600, insertOnly: 1 })).toString('base64').replace(/\+/g, '-').replace(/\//g, '_');
+  return `${qiniuConfig.accessKey}:${qiniuSign(policy)}:${policy}`;
+};
+const qiniuPrivateUrl = (key) => {
+  const deadline = Math.floor(Date.now() / 1000) + 3600;
+  const base = `${qiniuConfig.domain}/${key.split('/').map(encodeURIComponent).join('/')}?e=${deadline}`;
+  return `${base}&token=${qiniuConfig.accessKey}:${qiniuSign(base)}`;
+};
+const safeMediaKey = (value) => {
+  const key = str(value, 240);
+  return key.startsWith(qiniuConfig.prefix) && !key.includes('..') && !key.includes('\\') ? key : '';
+};
+const listMedia = async () => readJson(mediaPath, []);
+const saveMedia = (rows) => withLock(() => writeJsonAtomic(mediaPath, rows));
 
 const safeEqual = (a, b) => {
   const ba = Buffer.from(String(a));
@@ -413,6 +442,15 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 201, { ok: true, id: lead.id });
     }
 
+    if (p === '/api/public/works' && req.method === 'GET') {
+      if (!qiniuReady) return sendJson(res, 200, { items: [] });
+      const items = (await listMedia()).filter((item) => item.published && safeMediaKey(item.key)).map((item) => ({
+        id: item.id, title: item.title, category: item.category, description: item.description, duration: item.duration,
+        url: qiniuPrivateUrl(item.key), posterUrl: item.posterKey && safeMediaKey(item.posterKey) ? qiniuPrivateUrl(item.posterKey) : '',
+      }));
+      return sendJson(res, 200, { items }, { 'Cache-Control': 'public, max-age=300' });
+    }
+
     /* ---- 后台：列表 ---- */
     if (p === '/api/leads' && req.method === 'GET') {
       if (!guardAdmin(req, res)) return;
@@ -442,8 +480,68 @@ const server = http.createServer(async (req, res) => {
         closed: by('已关闭'),
         webhookFailures: failures.length,
         webhookConfigured: Boolean(process.env.LEAD_WEBHOOK_URL),
+        storageConfigured: qiniuReady,
         auth: adminConfigured ? 'basic' : 'localhost-only',
       });
+    }
+
+    /* ---- 后台：媒体库（私有七牛空间，仅授权管理员可管理） ---- */
+    if (p === '/api/media' && req.method === 'GET') {
+      if (!guardAdmin(req, res)) return;
+      const items = (await listMedia()).map((item) => ({ ...item, url: safeMediaKey(item.key) && qiniuReady ? qiniuPrivateUrl(item.key) : '' }));
+      return sendJson(res, 200, { configured: qiniuReady, bucket: qiniuConfig.bucket, prefix: qiniuConfig.prefix, items });
+    }
+
+    if (p === '/api/media/upload-token' && req.method === 'POST') {
+      if (!guardAdmin(req, res)) return;
+      if (!qiniuReady) return sendJson(res, 503, { error: '七牛存储未配置，请设置 QINIU_AK / QINIU_SK / QINIU_DOMAIN' });
+      const body = await jsonBody(req, 2000);
+      const filename = str(body.filename, 180).replace(/[^\p{L}\p{N}._-]+/gu, '-').replace(/^-+|-+$/g, '');
+      const ext = path.extname(filename).toLowerCase();
+      if (!filename || !['.mp4', '.webm', '.mov', '.m4v', '.jpg', '.jpeg', '.png', '.webp'].includes(ext)) {
+        return sendJson(res, 400, { error: '仅支持 MP4 / WebM / MOV 视频及 JPG / PNG / WebP 封面' });
+      }
+      const key = `${qiniuConfig.prefix}${Date.now()}-${crypto.randomBytes(6).toString('hex')}-${filename}`;
+      return sendJson(res, 200, { token: qiniuUploadToken(key), key, uploadUrl: `https://${qiniuUploadHost}`, expiresIn: 600 });
+    }
+
+    if (p === '/api/media' && req.method === 'POST') {
+      if (!guardAdmin(req, res)) return;
+      if (!qiniuReady) return sendJson(res, 503, { error: '七牛存储未配置，请先设置服务端环境变量' });
+      const body = await jsonBody(req, 8000);
+      const key = safeMediaKey(body.key);
+      const posterKey = body.posterKey ? safeMediaKey(body.posterKey) : '';
+      const title = str(body.title, 100);
+      if (!key || !title) return sendJson(res, 400, { error: '视频文件和作品标题不能为空' });
+      const ext = path.extname(key).toLowerCase();
+      if (!['.mp4', '.webm', '.mov', '.m4v'].includes(ext)) return sendJson(res, 400, { error: '作品文件格式无效' });
+      if (body.posterKey && !posterKey) return sendJson(res, 400, { error: '封面文件路径无效' });
+      const rows = await listMedia();
+      const id = str(body.id, 80) || `media-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`;
+      const item = {
+        id, key, posterKey, title,
+        category: str(body.category, 60) || 'AI 视频案例',
+        description: str(body.description, 500),
+        duration: str(body.duration, 30),
+        published: body.published !== false,
+        updatedAt: new Date().toISOString(),
+        createdAt: rows.find((row) => row.id === id)?.createdAt || new Date().toISOString(),
+      };
+      const next = [item, ...rows.filter((row) => row.id !== id)];
+      await saveMedia(next);
+      return sendJson(res, 201, { ...item, url: qiniuPrivateUrl(key), posterUrl: posterKey ? qiniuPrivateUrl(posterKey) : '' });
+    }
+
+    const mediaDetail = p.match(/^\/api\/media\/([^/]+)$/);
+    if (mediaDetail && req.method === 'DELETE') {
+      if (!guardAdmin(req, res)) return;
+      const id = decodeURIComponent(mediaDetail[1]);
+      const rows = await listMedia();
+      const item = rows.find((row) => row.id === id);
+      if (!item) return sendJson(res, 404, { error: '未找到该作品' });
+      await saveMedia(rows.filter((row) => row.id !== id));
+      // 只从作品目录下架，不删除对象存储文件，防止误删正在使用的素材。
+      return sendJson(res, 200, { ok: true, id });
     }
 
     /* ---- 后台：CSV ---- */
@@ -546,6 +644,10 @@ const server = http.createServer(async (req, res) => {
     if (p.startsWith('/api/')) return sendJson(res, 404, { error: '接口不存在' });
 
     /* ---- 后台页面 ---- */
+    if (p === '/admin/media' || p === '/admin/media/' || p === '/admin/media.html') {
+      if (!guardAdmin(req, res)) return;
+      return serveStatic(req, res, '/media.html');
+    }
     if (p === '/admin' || p === '/admin/' || p === '/admin.html') {
       if (!guardAdmin(req, res)) return;
       return serveStatic(req, res, '/admin.html');
