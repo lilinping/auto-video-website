@@ -9,10 +9,11 @@
 <meta property="og:description" content="把视频生产，变成一套可复用的系统。">
 <meta name="theme-color" content="#0B0D10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0D10'/%3E%3Crect x='7' y='7' width='18' height='18' fill='none' stroke='%23F0A64A'/%3E%3Cpath d='M14 12l7 4-7 4z' fill='%23F0A64A'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/styles.css?v=story-scroll-2">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
+<div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
 
 <header class="site-header">
   <div class="wrap site-header__inner">
@@ -83,6 +84,8 @@
     </div>
   </section>
 
+  <div class="scroll-cue" aria-hidden="true"><span class="scroll-cue__line"></span><span>向下滚动，逐步了解</span></div>
+
   <div class="strip">
     <div class="wrap strip__inner">
       <span class="strip__label">可交付环节</span>
@@ -122,58 +125,6 @@
           <p>说明产品、目标平台、时长和可用素材，我们先判断这件事该做成片、做 Skill，还是搭流程。</p>
         </div>
         <a class="btn btn--ghost" href="#contact" data-cta data-source="works-cta" data-type="成品视频">说说你要做的那条</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section class="section" id="services" style="border-top:1px solid var(--line)">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Services / 服务</span>
-        <h2>我们交付四种东西，<br>你可以只买其中一种。</h2>
-        <p>不打包、不捆绑。有人只需要一个能反复用的技能，有人只需要这条片子按时上线。</p>
-      </div>
-      <div class="services__grid">
-        <article class="service" data-index="01">
-          <h3>自动化生产流程</h3>
-          <p>把从选题到发布的整条链路拆开、定参数、留下质检关口，变成团队能重复跑的系统。</p>
-          <dl>
-            <div><dt>适合</dt><dd>需要稳定周更或日更，但每次都在重来一遍的团队</dd></div>
-            <div><dt>交付物</dt><dd>任务 Brief 模板、执行流程、质检清单、运行与留档规范</dd></div>
-          </dl>
-          <a class="btn btn--ghost btn--sm" href="#contact" data-cta data-source="service-pipeline" data-type="流程搭建">咨询此服务</a>
-        </article>
-
-        <article class="service" data-index="02">
-          <h3>单项 Skill</h3>
-          <p>把某个环节的做法写死成可复用的技能：输入明确、输出可验、失败有停损条件。</p>
-          <dl>
-            <div><dt>适合</dt><dd>已有制作能力，只缺某一环的稳定方法</dd></div>
-            <div><dt>交付物</dt><dd>Skill 文件与说明、输入输出约定、示例产物与质检方法</dd></div>
-          </dl>
-          <a class="btn btn--ghost btn--sm" href="#skills">看现有 Skill</a>
-        </article>
-
-        <article class="service" data-index="03">
-          <h3>成品视频</h3>
-          <p>你给产品事实和上线时间，我们出成片，附质检记录，可直接投放。</p>
-          <dl>
-            <div><dt>适合</dt><dd>有明确节点的推广片、新品片、应用商店预览</dd></div>
-            <div><dt>交付物</dt><dd>成片文件（竖屏/横屏）、封面帧、逐项质检记录</dd></div>
-          </dl>
-          <a class="btn btn--ghost btn--sm" href="#contact" data-cta data-source="service-video" data-type="成品视频">咨询此服务</a>
-        </article>
-
-        <article class="service" data-index="04">
-          <h3>按需定制</h3>
-          <p>目标、平台、素材和期限由你定，形式由我们一起判断——可能是一条片子，也可能是流程本身。</p>
-          <dl>
-            <div><dt>适合</dt><dd>还没想清楚该做哪种，或需求不止于一条视频</dd></div>
-            <div><dt>交付物</dt><dd>先给方案判断，再按确认的范围制作</dd></div>
-          </dl>
-          <a class="btn btn--ghost btn--sm" href="#contact" data-cta data-source="service-custom" data-type="团队定制">聊聊你的情况</a>
-        </article>
       </div>
     </div>
   </section>
@@ -289,6 +240,43 @@
       <div class="skill-coming">
         <p>其他 Skill 正在打磨中，没有可验证的产物之前不会挂出来充数。你有想固定下来的环节，也可以直接提。</p>
         <a class="btn btn--ghost btn--sm" href="#contact" data-cta data-source="skills-coming" data-type="团队定制">提一个想固定的环节</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Services / 服务</span>
+        <h2>从一条成片，到一套系统。</h2>
+        <p>看过作品和生产方式后，再选择适合自己的交付深度。四种服务可以单独购买，不捆绑。</p>
+      </div>
+      <div class="services__grid">
+        <article class="service" data-index="01">
+          <h3>成品视频</h3>
+          <p>你给产品事实和上线时间，我们出成片，附质检记录，可直接投放。</p>
+          <dl><div><dt>适合</dt><dd>有明确节点的推广片、新品片、应用商店预览</dd></div><div><dt>交付物</dt><dd>成片文件（竖屏/横屏）、封面帧、逐项质检记录</dd></div></dl>
+          <a class="btn btn--ghost btn--sm" href="#contact" data-cta data-source="service-video" data-type="成品视频">咨询此服务</a>
+        </article>
+        <article class="service" data-index="02">
+          <h3>单项 Skill</h3>
+          <p>把某个环节的做法沉淀成可复用技能：输入明确、输出可验、失败有停损条件。</p>
+          <dl><div><dt>适合</dt><dd>已有制作能力，只缺某一环的稳定方法</dd></div><div><dt>交付物</dt><dd>Skill 文件与说明、输入输出约定、示例产物与质检方法</dd></div></dl>
+          <a class="btn btn--ghost btn--sm" href="#skills">看现有 Skill</a>
+        </article>
+        <article class="service" data-index="03">
+          <h3>自动化生产流程</h3>
+          <p>拆解从选题到发布的链路，定好输入、节点和质检关口，成为团队可重复运行的系统。</p>
+          <dl><div><dt>适合</dt><dd>需要稳定周更或日更、每次都从头开始的团队</dd></div><div><dt>交付物</dt><dd>任务 Brief、执行流程、质检清单、运行与留档规范</dd></div></dl>
+          <a class="btn btn--ghost btn--sm" href="#contact" data-cta data-source="service-pipeline" data-type="流程搭建">咨询此服务</a>
+        </article>
+        <article class="service" data-index="04">
+          <h3>按需定制</h3>
+          <p>目标、平台、素材和期限由你定，我们先一起判断适合做成片还是搭流程。</p>
+          <dl><div><dt>适合</dt><dd>还没想清楚该做哪种，或需求不止一条视频</dd></div><div><dt>交付物</dt><dd>先给方案判断，再按确认范围制作</dd></div></dl>
+          <a class="btn btn--ghost btn--sm" href="#contact" data-cta data-source="service-custom" data-type="团队定制">聊聊你的情况</a>
+        </article>
       </div>
     </div>
   </section>
@@ -475,6 +463,6 @@
   </div>
 </dialog>
 
-<script src="assets/app.js" defer></script>
+<script src="assets/app.js?v=story-scroll-1" defer></script>
 </body>
 </html>

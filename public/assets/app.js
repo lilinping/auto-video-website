@@ -7,6 +7,44 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   }[c]));
 
+  /* ---------- 滚动叙事与整体渐显 ---------- */
+  const progressBar = $('[data-reading-progress]');
+  const storySections = $$('main > section, main > .strip');
+  if (progressBar) {
+    document.documentElement.classList.add('has-scroll-reveal');
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      storySections.forEach((section) => section.classList.add('is-revealed'));
+    } else {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            entry.target.classList.remove('is-past');
+          } else if (entry.boundingClientRect.top < 0) {
+            entry.target.classList.add('is-past');
+            entry.target.classList.remove('is-revealed');
+          } else {
+            entry.target.classList.remove('is-revealed');
+          }
+        });
+      }, { rootMargin: '-14% 0px -20% 0px', threshold: 0.01 });
+      storySections.forEach((section) => observer.observe(section));
+    }
+
+    let ticking = false;
+    const updateReadingProgress = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const amount = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      progressBar.style.transform = `scaleX(${amount})`;
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { window.requestAnimationFrame(updateReadingProgress); ticking = true; }
+    }, { passive: true });
+    window.addEventListener('resize', updateReadingProgress, { passive: true });
+    updateReadingProgress();
+  }
+
   /* ---------- 年份 ---------- */
   const yearEl = $('[data-year]');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
