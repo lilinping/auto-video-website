@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: Cite this fork with its commit ID. Acknowledge the upstream repository at https://github.com/morainWarehouse/auto-video-website for its original implementation.
+title: Video Skill Studio
+type: software
+authors:
+- name: lilinping
+  website: https://github.com/lilinping
+repository-code: https://github.com/lilinping/auto-video-website
