@@ -1,23 +1,25 @@
 # Video Skill Studio
 
-**Video Skill Studio gives a video team one place to manage client requests, quotes, production and delivery.** A client can pick a sample to explain what they want. The team can then follow the job through revisions to the exact files approved for delivery.
+**Video Skill Studio helps clients and video teams agree on the work, the price and the version to deliver.** A client may know which part of a film they like without knowing what service to request. The studio keeps the reference, brief, quote and approved files together under one inquiry number.
 
 [简体中文](README.zh-CN.md) · [Visit the studio](https://video.morain.xin/) · [Browse sample videos](https://video.morain.xin/#works) · [Try the local project](#try-it-locally)
 
+**Choose the result you want.** Commission a single task such as a script, a recut or timestamped review notes. Request a reusable tool with instructions and examples. Order a finished video with the agreed files, or plan a batch by quantity, format and delivery date.
+
 | What goes wrong | How the studio helps |
 | --- | --- |
-| A client likes a video but cannot describe the style. | Start an inquiry from that sample and keep the reference with the request. |
+| A sample shows the pace, but the scope is unclear. | Start an inquiry from the sample and say what to keep and what to deliver. For a review alone, ask for timestamped notes and specify that no new cut is needed. |
 | The quote and the production plan are scattered across chat messages. | Use the inquiry number to find the brief, draft a proposal, record the quote and assign work. |
 | Only the edit needs changing. | Return that task with a review note and keep the accepted work in place. |
 | Two cuts have similar filenames. | Check which version the reviewer approved, then download the matching video and cover. |
 
 ## When a client changes their mind
 
-[Open the sample for *The Third Call at the Ferry*, Part 1](https://video.morain.xin/?workId=case-ferry24-night#works). Choose another video and select a service. Check the title on the form, then stop before submitting.
+[Open *The Third Call at the Ferry*, Part 1 (《断后》)](https://video.morain.xin/?workId=case-ferry24-night#works), switch to Part 2 (《归乡》) and choose a service. On both phone and desktop layouts, the form picked up Part 2 and cleared the earlier brief. Stop there to avoid submitting a real inquiry.
 
-Suppose a client follows a link to A but asks the team to review B. **Before the fix**, the notification named B but lost the link to A and where the client chose B. **After the fix**, the team sees A as the entry point and B as the reference to review. If the client clears the selection, the request carries no reference.
+**Local check.** Staff need to distinguish the film in the arrival link from the client’s final choice. At 390 and 1440 px in Chrome, we tested switching in each direction and clearing the selection. The original film ID appeared in 0 of 6 notifications before the fix and 6 of 6 afterward. We used simulated requests and a local copy of the hosted studio’s notification code. This public example omits the extra source fields.
 
-We tested the hosted studio’s notification code locally in Chrome at 390 and 1440 px. At each width we switched A → B, switched B → A and cleared A. The original link appeared in 0 of 6 notifications before the fix and 6 of 6 after. These were simulated requests. The public example in this repository does not include the hosted studio’s extra tracking fields.
+**Repository walkthrough** — Start the inquiry on the sample itself. If you start separately from a service, include the sample title in your brief. The team can check the scope before quoting. Use your own production tools to make the files, then return here for review and download.
 
 The public site takes real inquiries. Use the [local practice files](https://github.com/lilinping/auto-video-website/releases/download/v2026.12.31/budget-review.zip) for the walkthrough. [How to review a cut](https://github.com/lilinping/video-workflow-showcase)
 
