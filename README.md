@@ -1,8 +1,17 @@
 # Video Skill Studio
 
-[简体中文](README.zh-CN.md) · [Watch a separate 90-second video review demo](https://github.com/lilinping/video-workflow-showcase)
+**Video Skill Studio gives a video team one place to manage client requests, quotes, production and delivery.** A client can pick a sample to explain what they want. The team can then follow the job through revisions to the exact files approved for delivery.
 
-**Take a video brief all the way to an approved file.** Give the visitor a reference number. In the studio, turn that request into tasks, return a cut to the right editor and see which files a reviewer approved.
+[简体中文](README.zh-CN.md) · [Visit the studio](https://video.morain.xin/) · [Browse sample videos](https://video.morain.xin/#works) · [Try the local project](#try-it-locally)
+
+| What goes wrong | How the studio helps |
+| --- | --- |
+| A client likes a video but cannot describe the style. | Start an inquiry from that sample and keep the reference with the request. |
+| The quote and the production plan are scattered across chat messages. | Use the inquiry number to find the brief, draft a proposal, record the quote and assign work. |
+| Only the edit needs changing. | Return that task with a review note and keep the accepted work in place. |
+| Two cuts have similar filenames. | Check which version the reviewer approved, then download the matching video and cover. |
+
+The public site takes real inquiries. Use the [local practice files](https://github.com/lilinping/auto-video-website/releases/download/v2026.12.31/budget-review.zip) for the walkthrough. [How to review a cut](https://github.com/lilinping/video-workflow-showcase)
 
 Try the **30-second budgeting app** example below. The Chinese brief produces three tasks and four deliverables. You can return just the edit, keep the first two tasks complete, then download the approved MP4 and compare its SHA-256 with the file you submitted.
 
