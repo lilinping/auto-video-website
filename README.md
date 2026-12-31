@@ -1,25 +1,27 @@
 # Video Skill Studio
 
-**Video Skill Studio helps clients and video teams agree on the work, the price and the version to deliver.** A client may know which part of a film they like without knowing what service to request. The studio keeps the reference, brief, quote and approved files together under one inquiry number.
+**Video Skill Studio helps clients commission video work and production teams manage it from inquiry to delivery.** Clients can choose a reference video, commission a single task, request a custom tool, or order one finished video or a batch. Teams use the inquiry number to keep the selected video, brief, quote, tasks and approved files together so changes in scope or version stay clear.
+
+| Service | What the client receives |
+| --- | --- |
+| Single task | A script, a recut or timestamped review notes for one project. |
+| Custom tool | A reusable tool for the team’s workflow, with instructions and a working example. |
+| Finished video | One video in the agreed format, plus any requested assets such as a cover or storyboard. |
+| Batch production | Multiple videos with quantities, prices and delivery dates agreed by format. |
+
+Producers draft proposals, record quotes and track customer confirmation. Reviewers can return one task for revision, keep the others complete and download the approved video and cover together.
 
 [简体中文](README.zh-CN.md) · [Visit the studio](https://video.morain.xin/) · [Browse sample videos](https://video.morain.xin/#works) · [Try the local project](#try-it-locally)
-
-**Choose the result you want.** Commission a single task such as a script, a recut or timestamped review notes. Request a reusable tool with instructions and examples. Order a finished video with the agreed files, or plan a batch by quantity, format and delivery date.
-
-| What goes wrong | How the studio helps |
-| --- | --- |
-| A sample shows the pace, but the scope is unclear. | Start an inquiry from the sample and say what to keep and what to deliver. For a review alone, ask for timestamped notes and specify that no new cut is needed. |
-| The quote and the production plan are scattered across chat messages. | Use the inquiry number to find the brief, draft a proposal, record the quote and assign work. |
-| Only the edit needs changing. | Return that task with a review note and keep the accepted work in place. |
-| Two cuts have similar filenames. | Check which version the reviewer approved, then download the matching video and cover. |
 
 ## When a client changes their mind
 
 [Open *The Third Call at the Ferry*, Part 1 (《断后》)](https://video.morain.xin/?workId=case-ferry24-night#works), switch to Part 2 (《归乡》) and choose a service. On both phone and desktop layouts, the form picked up Part 2 and cleared the earlier brief. Stop there to avoid submitting a real inquiry.
 
+For someone taking the order, the distinction matters. Part 1 brought the client to the site. Part 2 is the reference for the work. Clearing the selection should leave the brief without a reference.
+
 **Local check.** Staff need to distinguish the film in the arrival link from the client’s final choice. At 390 and 1440 px in Chrome, we tested switching in each direction and clearing the selection. The original film ID appeared in 0 of 6 notifications before the fix and 6 of 6 afterward. We used simulated requests and a local copy of the hosted studio’s notification code. This public example omits the extra source fields.
 
-**Repository walkthrough** — Start the inquiry on the sample itself. If you start separately from a service, include the sample title in your brief. The team can check the scope before quoting. Use your own production tools to make the files, then return here for review and download.
+**Try the full handoff locally**
 
 The public site takes real inquiries. Use the [local practice files](https://github.com/lilinping/auto-video-website/releases/download/v2026.12.31/budget-review.zip) for the walkthrough. [How to review a cut](https://github.com/lilinping/video-workflow-showcase)
 
