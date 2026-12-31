@@ -1,36 +1,44 @@
 # 视频工坊网站
 
-[English](README.md)
+[English](README.md) · [看 90 秒审片示例](https://github.com/lilinping/video-workflow-showcase)
 
+访客在网站上交一份需求，拿到咨询编号。工作室用这个编号找到原文、起草方案、指定负责人，最后核对送审文件。报价和客户确认也能在同一条咨询里跟进。
 
-访客可以先看作品，再说明要给谁看、想拍什么、打算在哪里用。运营人员在同一条需求下跟进方案、报价和制作进度，交付时能追溯到具体版本。
+例如，给记账软件的新用户做一条 **30 秒抖音竖屏宣传片**。本地规则会拟出 3 项制作任务和 4 项交付物。立项后，去第三项任务检查平台、时长和画幅是否都保留了。
 
 ## 本地试用
 
-使用 Node.js 18 或更高版本。从仓库根目录运行，默认只监听本机。
+使用 Node.js 18 或更高版本。在新取出的仓库根目录运行，无须安装额外依赖。试用时把模型、外部通知和云存储配置留空。
 
 ```sh
 npm test
 npm start
 ```
 
-1. 打开[前台](http://127.0.0.1:4173/)，从作品进入需求表单。用虚构的测试信息说明一条短片的观众、用途和素材。
-2. 到[运营后台](http://127.0.0.1:4173/admin)找到同一条咨询，检查需求和渠道是否保留。在本地测试时保持外部通知、模型和存储服务未配置。
-3. 在[项目页](http://127.0.0.1:4173/admin/projects)查看已立项的方案版本和交付状态。具体的重试、重复立项、退回和验收情形见[测试用例](test/leads.test.js)。
+1. 打开[需求表单](http://127.0.0.1:4173/#contact)，称呼填 `River`，联系方式填 `river@example.invalid`。把下面这句话粘贴到「需求说明」。
+2. 点「提交需求」，复制页面返回的线索编号。到[运营后台](http://127.0.0.1:4173/admin)搜索编号，打开这一行，点「生成规则草案」。
+3. 展开「核对方案并立项」，保留推荐的「成品视频」，制作负责人填 `Sam`，其他内容保持原样，点「确认并创建项目」。
+4. 在[制作台](http://127.0.0.1:4173/admin/projects)找到「River · 成品视频」，状态应为「待开始」。第三项任务包含「抖音 · 30秒 · 竖屏」。四项交付物依次是分镜脚本、审片版与发布成片、封面帧、逐项质检记录。
+
+```text
+给第一次用记账软件的人拍一条30秒抖音竖屏宣传片，展示如何记下第一笔开支。
+```
+
+这个示例不依赖样片。仓库附有[作品清单](docs-works-assets.md)和[素材说明](public/assets/works/README.md)，要测试播放，请另备有权使用的媒体文件。
 
 ## 开发时从哪里读
 
-| 需求 | 实现与资料 | 核验重点 |
+| 想做什么 | 对应文件 | 怎么检查 |
 | --- | --- | --- |
-| 更换作品 | [作品清单](docs-works-assets.md) · [素材说明](public/assets/works/README.md) | 作品和说明指向同一版本，画幅和时长相符 |
-| 接收咨询与报价 | [服务入口](server.js) · [方案](proposal.js) · [销售跟进](sales.js) | 重复提交只保留有效咨询，报价能追溯到需求 |
-| 组织制作与交付 | [制作](production.js) · [验收](review.js) | 退回时保留原因和版本，内部验收与成交分开记录 |
-| 准备上线 | [服务接入](docs-integrations.md) · [上线说明](docs/launch.md) | 先配置后台访问控制和数据存储，再接入外部服务 |
+| 修改作品区和表单 | [页面](public/index.html) · [前台交互](public/assets/app.js) | 从作品进入表单，检查提交后能否追溯到这条作品。 |
+| 调整方案推荐 | [服务入口](server.js) · [方案规则](proposal.js) | 访客提交后先拿编号，运营人员再按需生成内部草案。 |
+| 跟进报价和成交 | [销售记录](sales.js) · [运营后台](public/assets/admin.js) | 重复咨询无法报价，成交需记录客户确认凭据。 |
+| 退回或验收交付物 | [项目进度](production.js) · [文件校验](review.js) · [验收界面](public/assets/projects.js) | 核对送审版本，记录退回原因。替换文件或退回前，先在本地保留副本。 |
 
-需要看视频制作方法的实例，可以打开[90 秒演示](https://github.com/lilinping/video-workflow-showcase)。本仓库提供工坊网站，视频生成工具与发布账号需要另行接入。
+[测试用例](test/leads.test.js)覆盖通知失败与重试、旧版本提交和交付退回。服务默认监听 `127.0.0.1`，本地记录存入 `data/`。上线前按[接入说明](docs-integrations.md)和[上线指南](docs/launch.md)配置后台访问控制和存储。
 
-本仓库派生自 [morainWarehouse/auto-video-website](https://github.com/morainWarehouse/auto-video-website)。引用上游实现时请同时注明上游仓库和使用的版本。
+网站记录制作进度。视频由团队使用制作工具完成，发布由团队另行安排。想练习如何给一条成片写带时码的修改意见，可以看[审片示例](https://github.com/lilinping/video-workflow-showcase)。
 
 ## 引用与版本
 
-引用「Video Skill Studio」时，按 [CITATION.cff](CITATION.cff) 注明项目和维护者。用 `git rev-parse HEAD` 取得实际使用的提交号，在[提交记录](https://github.com/lilinping/auto-video-website/commits/main/)中打开对应版本，复制固定链接。
+本项目派生自 [morainWarehouse/auto-video-website](https://github.com/morainWarehouse/auto-video-website)，引用原始实现时请注明上游。引用本仓库时，按 [CITATION.cff](CITATION.cff) 注明项目和维护者。运行 `git rev-parse HEAD` 取得提交号，在[提交记录](https://github.com/lilinping/auto-video-website/commits/main/)中复制对应版本的固定链接。
