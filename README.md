@@ -1,6 +1,8 @@
 # Video Skill Studio
 
-**Video Skill Studio helps clients commission video work and production teams manage it from inquiry to delivery.** Clients can choose a reference video, commission a single task, request a custom tool, or order one finished video or a batch. Teams use the inquiry number to keep the selected video, brief, quote, tasks and approved files together so changes in scope or version stay clear.
+**Video Skill Studio helps clients commission video work and teams manage each job from inquiry and quote to final delivery.** Clients pair a sample with the exact work they need so the scope is clear, and teams use the inquiry number to check the agreed quote and download the approved version for delivery.
+
+[简体中文](README.zh-CN.md) · [Visit the studio](https://video.morain.xin/) · [Browse sample videos](https://video.morain.xin/#works) · [Try the local project](#try-it-locally)
 
 | Service | What the client receives |
 | --- | --- |
@@ -9,17 +11,15 @@
 | Finished video | One video in the agreed format, plus any requested assets such as a cover or storyboard. |
 | Batch production | Multiple videos with quantities, prices and delivery dates agreed by format. |
 
-Producers draft proposals, record quotes and track customer confirmation. Reviewers can return one task for revision, keep the others complete and download the approved video and cover together.
-
-[简体中文](README.zh-CN.md) · [Visit the studio](https://video.morain.xin/) · [Browse sample videos](https://video.morain.xin/#works) · [Try the local project](#try-it-locally)
+**From quote to delivery.** Producers use the inquiry number to check the selected film ID against the brief, draft a proposal, record the quote and track customer confirmation. Reviewers can send back just the task that needs work. The other tasks stay complete. When two cuts have similar names, the team can download the video and cover from the approved version.
 
 ## When a client changes their mind
 
 [Open *The Third Call at the Ferry*, Part 1 (《断后》)](https://video.morain.xin/?workId=case-ferry24-night#works), switch to Part 2 (《归乡》) and choose a service. On both phone and desktop layouts, the form picked up Part 2 and cleared the earlier brief. Stop there to avoid submitting a real inquiry.
 
-For someone taking the order, the distinction matters. Part 1 brought the client to the site. Part 2 is the reference for the work. Clearing the selection should leave the brief without a reference.
+Part 1 tells the producer how the client arrived. Part 2 is the reference for the job. Clearing the selection should leave the brief without a reference.
 
-**Local check.** Staff need to distinguish the film in the arrival link from the client’s final choice. At 390 and 1440 px in Chrome, we tested switching in each direction and clearing the selection. The original film ID appeared in 0 of 6 notifications before the fix and 6 of 6 afterward. We used simulated requests and a local copy of the hosted studio’s notification code. This public example omits the extra source fields.
+**Local check.** At 390 and 1440 px in Chrome, we tested switching in each direction and clearing the selection. The original film ID appeared in 0 of 6 notifications before the fix and 6 of 6 afterward. We used simulated requests and a local copy of the hosted studio’s notification code. This public example omits the extra source fields.
 
 **Try the full handoff locally**
 
