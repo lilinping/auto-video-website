@@ -2,9 +2,9 @@
 
 [简体中文](README.zh-CN.md) · [Watch a separate 90-second video review demo](https://github.com/lilinping/video-workflow-showcase)
 
-Video Skill Studio is a website for studios that need to turn a visitor’s request into a production plan. A visitor submits a brief and gets a reference number. The studio can use that number to draft a proposal, assign an owner and check the files delivered for review.
+**Take a video brief all the way to an approved file.** Give the visitor a reference number. In the studio, turn that request into tasks, return a cut to the right editor and see which files a reviewer approved.
 
-Try asking for a **30-second vertical video for first-time users of a budgeting app**. The local rules produce three tasks and four deliverables. You can open the project and check that its editing instructions still say **Douyin, 30 seconds, vertical**.
+Try the **30-second budgeting app** example below. The Chinese brief produces three tasks and four deliverables. You can return just the edit, keep the first two tasks complete, then download the approved MP4 and compare its SHA-256 with the file you submitted.
 
 ## Try it locally
 
@@ -24,7 +24,17 @@ npm start
 给第一次用记账软件的人拍一条30秒抖音竖屏宣传片，展示如何记下第一笔开支。
 ```
 
-This exercise works without sample videos. The repository includes the [asset inventory](docs-works-assets.md) and [media notes](public/assets/works/README.md). Supply your own cleared media to test playback.
+## Return a cut and check the approved version
+
+Download and unzip [budget-review.zip](https://github.com/lilinping/auto-video-website/releases/download/v2026.12.31/budget-review.zip). The silent 540 × 960 demo shows a fictional ¥18 coffee purchase. The cover and video are practice files. Keep the originals because replacing a file deletes its previous version and returning the project clears both uploads.
+
+1. For each task click **开始任务**, add a short practice note, then click **完成任务**. After task three the project enters **待验收**.
+2. Choose `budget-demo.mp4` under **成片**. Approval stays disabled until you add `cover.png` under **封面**. Each selection uploads immediately.
+3. Enter a revision note, choose task **3** and click **退回修改**. Tasks 1 and 2 stay complete. Click **重新开始**, finish task 3 with a note and upload both files again.
+4. Play the demo and check the cover. At 00:10 the amount is ¥18. At 00:20 it appears as an expense. Complete the five checks for this exercise, enter `Casey` as **验收人**, note that the clip is silent and click **内部验收通过**.
+5. Reload the project. Look for **内部验收完成**, the reviewer and two **下载本版** links. Compare the expanded SHA-256 values with `SHA256SUMS.txt` in the ZIP. Internal approval sends nothing to the client.
+
+For gallery playback, see the [asset inventory](docs-works-assets.md) and [media notes](public/assets/works/README.md). Use media you have permission to share.
 
 ## Where to make changes
 
