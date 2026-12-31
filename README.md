@@ -11,6 +11,14 @@
 | Only the edit needs changing. | Return that task with a review note and keep the accepted work in place. |
 | Two cuts have similar filenames. | Check which version the reviewer approved, then download the matching video and cover. |
 
+## When a client changes their mind
+
+[Open the sample for *The Third Call at the Ferry*, Part 1](https://video.morain.xin/?workId=case-ferry24-night#works). Choose another video and select a service. Check the title on the form, then stop before submitting.
+
+Suppose a client follows a link to A but asks the team to review B. **Before the fix**, the notification named B but lost the link to A and where the client chose B. **After the fix**, the team sees A as the entry point and B as the reference to review. If the client clears the selection, the request carries no reference.
+
+We tested the hosted studio’s notification code locally in Chrome at 390 and 1440 px. At each width we switched A → B, switched B → A and cleared A. The original link appeared in 0 of 6 notifications before the fix and 6 of 6 after. These were simulated requests. The public example in this repository does not include the hosted studio’s extra tracking fields.
+
 The public site takes real inquiries. Use the [local practice files](https://github.com/lilinping/auto-video-website/releases/download/v2026.12.31/budget-review.zip) for the walkthrough. [How to review a cut](https://github.com/lilinping/video-workflow-showcase)
 
 Try the **30-second budgeting app** example below. The Chinese brief produces three tasks and four deliverables. You can return just the edit, keep the first two tasks complete, then download the approved MP4 and compare its SHA-256 with the file you submitted.
